@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 可以使用的家人 Email（要跟 config.js 的名單一樣）
+    function isFamily() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          'c25052019@gmail.com',
+          'lailun76@gmail.com'
+        ];
+    }
+    // 每個人只能讀寫自己的資料
+    match /data/users/{uid}/{rest=**} {
+      allow read, write: if isFamily() && request.auth.uid == uid;
+    }
+  }
+}
