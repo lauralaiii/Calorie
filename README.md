@@ -1,5 +1,8 @@
 # 專屬熱量計算器（家庭版）
 
+## 👉 網址：https://lauralaiii.github.io/Calorie/
+把這個網址傳給家人，用 Safari 或 Chrome 打開，用自己的 Google 帳號登入。
+
 給家人使用的熱量計算器。用 Google 帳號登入，手機、電腦登入同一個帳號，紀錄會自動同步。
 
 - 每個人只看得到自己的紀錄
