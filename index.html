@@ -1463,6 +1463,32 @@ var oth=bodyAll().filter(function(x){return x.d!==d&&x.w>0}).sort(function(a,b){
 var start=oth[0].w,lose=start>tw,hit=lose?wv<=tw:wv>=tw;if(!hit)return;var key=String(tw);if(localStorage.getItem('ct_goalhit')===key)return;
 GLN={a:start,b:tw,k:key};WNEW=null}catch(x){}},true);
 document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('#bsv'))||!GLN)return;var g=GLN;GLN=null;try{localStorage.setItem('ct_goalhit',g.k)}catch(x){}setTimeout(function(){glShow(g.a,g.b)},150)});
+
+/* ===== 水腫預測 → 直接預測體重 ===== */
+function wBase(){var A=bodyAll().filter(function(x){return x.w>0}).sort(function(a,b){return a.d<b.d?-1:1}),now=Date.now(),r=A.filter(function(x){return now-Date.parse(x.d)<=7.5*864e5});
+if(r.length){var v=r.reduce(function(a,x){return a+x.w},0)/r.length;return{v:v,t:r.length>1?'近 7 日 '+r.length+' 筆平均':'近 7 日的紀錄'}}
+if(A.length)return{v:A[A.length-1].w,t:'最近一次紀錄（'+A[A.length-1].d.slice(5).replace('-','/')+'）'};
+var P=lsg('ct_profile',{})||{};if(+P.w>0)return{v:+P.w,t:'你填的體重'};return null}
+var _edh=edHead;edHead=function(title,sub,lv,tl,th,inc){var h=_edh.apply(this,arguments);try{var B=wBase();if(!B)return h;var lo=B.v+tl,hi=B.v+th,mk='<div class=fine>（'+inc+'）</div>';
+var w='<div style="margin:10px 0 2px;padding:10px 12px;border-radius:12px;background:var(--acs)"><div class=fine style="margin:0">預估體重</div><div style="font-size:26px;font-weight:700;margin-top:2px">'+lo.toFixed(1)+' ~ '+hi.toFixed(1)+' <span style="font-size:14px">kg</span></div><div class=fine style="margin-top:2px">以'+B.t+' '+B.v.toFixed(1)+' kg 為基準，再加上水腫造成的變化；不含真正的脂肪增減。</div></div>';
+h=h.replace(/<div style="font-size:20px;font-weight:700;margin:6px 0 0">/,'<div class=fine style="margin-top:8px">水腫變化</div><div style="font-size:20px;font-weight:700;margin:2px 0 0">');return h.replace(mk,mk+w)}catch(e){return h}};
+try{if(typeof edRender==='function')edRender();else if(typeof renderEdema==='function')renderEdema()}catch(e){}
+
+/* ===== 點曲線上的點 → 看當天日記 ===== */
+var _dcp=drawChart;drawChart=function(el,pts){_dcp.apply(this,arguments);try{if(el.id!=='bcv')return;el.__pts=pts;var cs=[].slice.call(el.querySelectorAll('circle')).filter(function(c){return c.getAttribute('r')==='3'});
+cs.forEach(function(c,i){c.setAttribute('data-i',i);c.style.cursor='pointer';var h=c.cloneNode();h.setAttribute('r','12');h.setAttribute('data-i',i);h.setAttribute('style','fill:transparent;cursor:pointer');c.parentNode.insertBefore(h,c.nextSibling)});var d=$('bcv_dt');if(d)d.innerHTML=''}catch(e){}};
+function ptDay(d,v,lb){var F=(lsg('ct_food',{})[d]||[]),k=0,p=0;F.forEach(function(e){try{var n=nutE(e);k+=n.k||0;p+=n.p||0}catch(x){}});
+var W=0;try{W=+(wtData()[d]||0)}catch(x){}var I=injAll().filter(function(x){return x.d===d}),dn=['日','一','二','三','四','五','六'],dt=new Date(d+'T00:00:00');
+var L=['<b>'+d.slice(5).replace('-','/')+'（週'+dn[dt.getDay()]+'）</b>　'+lb+' <b>'+(+v).toFixed(1)+'</b>'];
+L.push(F.length?'🍽 飲食 '+F.length+' 筆，約 '+Math.round(k)+' 大卡、蛋白質 '+Math.round(p)+' g':'🍽 這天沒有飲食紀錄');
+if(W)L.push('💧 喝水 '+W+' 杯');
+I.forEach(function(x){var dd=cdGet(x.dr),nm=dd?(dd.n||'藥物'):(({tz:'猛健樂',sg:'週纖達',dg:'胰妥讚'})[x.dr]||'藥物');L.push('💉 '+nm+' '+(+x.m)+' '+((dd&&dd.unit)||'mg')+(x.s?'・'+String(x.s).replace(/</g,'&lt;'):''))});
+return '<div style="margin-top:6px">'+L.map(function(t){return '<div style="margin:3px 0">'+t+'</div>'}).join('')+'</div><button type=button class=rs id=bcv_go data-d="'+d+'" style="margin:8px 0 0">查看這天的日記 →</button>'}
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#bcv [data-i]');if(c){var el=$('bcv'),pt=(el.__pts||[])[+c.getAttribute('data-i')];if(!pt)return;var box=$('bcv_dt');if(!box){box=document.createElement('div');box.id='bcv_dt';box.style.cssText='margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--acs);font-size:14px';el.parentNode.insertBefore(box,el.nextSibling)}
+[].forEach.call(el.querySelectorAll('circle[data-i]'),function(x){if(x.getAttribute('r')==='5')x.setAttribute('r','3')});var vis=[].filter.call(el.querySelectorAll('circle[data-i]'),function(x){return x.getAttribute('data-i')===c.getAttribute('data-i')&&x.getAttribute('r')==='3'})[0];if(vis)vis.setAttribute('r','5');
+var sel=$('bm');box.innerHTML=ptDay(pt.d,pt.v,sel.options[sel.selectedIndex].textContent);return}
+var g=e.target.closest&&e.target.closest('#bcv_go');if(g){var d=g.getAttribute('data-d'),tb=[].filter.call(document.querySelectorAll('#tabs button'),function(b){return /飲食/.test(b.textContent)})[0];if(tb)tb.click();setTimeout(function(){$('fd').value=d;$('fd').dispatchEvent(new Event('change'));var t=$('fday');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}});
+try{renderBody()}catch(e){}
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
