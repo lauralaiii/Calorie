@@ -128,7 +128,7 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:0}
 <p class=fine>血中濃度是用仿單的藥物動力學數值（吸收後約 8–72 小時達峰值、中位數約 24 小時；生體可用率約 80%；分佈體積約 10.3 L；清除率約 0.061 L/h；半衰期約 5 天）建立的群體平均模型，假設濃度與劑量成正比，只是推估，不是抽血數值，個人差異很大，不能用來調整劑量。用藥與劑量請以醫師處方為準。</p>
 </div>
 </details></div>
-<div class="card cyc" id=cyc><details id=bx_cyc open><summary style='font-weight:600;cursor:pointer'>🌸 經期管理 <span class=opt>（選填，填好會即時預測水腫與胃口）</span></summary><div class=row><div><div class=opt>上次經期第一天</div><input id=ls type=date></div><div><div class=opt>週期天數</div><input id=cl type=number inputmode=numeric value=28 min=21 max=45></div><div><div class=opt>經期天數</div><input id=pl type=number inputmode=numeric value=5 min=2 max=8></div></div><div id=cycout style='display:none;margin-top:14px;padding-top:12px;border-top:1px dashed var(--bd)'></div></details></div>
+<div class="card cyc" id=cyc><details id=bx_cyc open><summary style='font-weight:600;cursor:pointer'>🌸 經期管理 <span class=opt>（選填，填好會即時預測水腫與胃口）</span></summary><div id=cy_box style='margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--acs)'><div style=font-weight:600>📅 記錄經期</div><div id=cy_sum class=fine style='margin:4px 0 8px'></div><div id=cy_a><div class=opt>月經開始日（預設今天）</div><input id=cy_s type=date><button type=button class=rs id=cy_add style='margin:8px 0 0;width:100%'>🩸 記錄月經開始</button></div><div id=cy_b style=display:none><div id=cy_on style='font-weight:600;margin-bottom:6px'></div><div class=opt>月經結束日（預設今天）</div><input id=cy_e type=date><button type=button class=rs id=cy_end style='margin:8px 0 0;width:100%'>✅ 記錄月經結束</button></div><button type=button class=rs id=cy_past style='margin:10px 0 0;font-size:13px'>＋ 補記過去的經期</button><div id=cy_pf style='display:none;margin-top:8px'><div class=row><div><div class=opt>開始日</div><input id=cy_ps type=date></div><div><div class=opt>結束日</div><input id=cy_pe type=date></div></div><button type=button class=rs id=cy_padd style='margin:8px 0 0;width:100%'>記錄這筆過去的經期</button></div><div id=cy_list style='margin-top:8px'></div></div><div class=fine style='margin:4px 0 0'>下面三格會依你的紀錄自動填入，也可以手動微調。</div><div class=row><div><div class=opt>上次經期第一天</div><input id=ls type=date></div><div><div class=opt>週期天數</div><input id=cl type=number inputmode=numeric value=28 min=21 max=45></div><div><div class=opt>經期天數</div><input id=pl type=number inputmode=numeric value=5 min=2 max=8></div></div><div id=cycout style='display:none;margin-top:14px;padding-top:12px;border-top:1px dashed var(--bd)'></div></details></div>
 <button class="go" id="calc">計算我的熱量</button>
 </div>
 
@@ -541,7 +541,7 @@ function syMerge(k,rv,lv,rts,lts){var by={ct_inj:'id',ct_pens:'id',ct_body:'d',c
 function unionById(ra,la){var out=ra.slice(),ids={};ra.forEach(function(e){ids[e.id]=1});la.forEach(function(e){if(!ids[e.id])out.push(e)});return out}
 async function syInit(){try{var db=FAM.db,id=FAM.uid;if(!db||!id){setSyn('local','請先用 Google 登入');return}
 var again=SY.ready;setSyn('sync');var snap=await db.collection('data/users/'+id).get(),R={};snap.docs.forEach(function(d){R[d.id]=d.data()});SY.base='data/users/'+id+'/';
-['ct_profile','ct_target','ct_cf','ct_body','ct_inj','ct_pens','ct_bm','ct_ex','ct_wt','ct_dc','ct_sl','ct_fav','ct_theme','ct_drugs','ct_mc','ct_uis'].forEach(function(k){var r=R[k],l0=lraw(k);if(r&&r.j!==undefined){SY.last[k]=r.j;if(l0===null||(again&&!SY.dirty[k])){lset(k,r.j);SY.ts[k]=r.u||0}else if(l0!==r.j){var mj=JSON.stringify(syMerge(k,JSON.parse(r.j),JSON.parse(l0),r.u||0,SY.ts[k]||0));lset(k,mj);if(mj!==r.j){SY.dirty[k]=mj;SY.ts[k]=Date.now()}else SY.ts[k]=r.u||0}else SY.ts[k]=r.u||0}else if(l0!==null){SY.dirty[k]=l0;SY.ts[k]=SY.ts[k]||Date.now()}});
+['ct_profile','ct_target','ct_cf','ct_body','ct_inj','ct_pens','ct_bm','ct_ex','ct_wt','ct_dc','ct_sl','ct_fav','ct_theme','ct_drugs','ct_mc','ct_uis','ct_cyc'].forEach(function(k){var r=R[k],l0=lraw(k);if(r&&r.j!==undefined){SY.last[k]=r.j;if(l0===null||(again&&!SY.dirty[k])){lset(k,r.j);SY.ts[k]=r.u||0}else if(l0!==r.j){var mj=JSON.stringify(syMerge(k,JSON.parse(r.j),JSON.parse(l0),r.u||0,SY.ts[k]||0));lset(k,mj);if(mj!==r.j){SY.dirty[k]=mj;SY.ts[k]=Date.now()}else SY.ts[k]=r.u||0}else SY.ts[k]=r.u||0}else if(l0!==null){SY.dirty[k]=l0;SY.ts[k]=SY.ts[k]||Date.now()}});
 var F=lsg('ct_food',{}),by={},months={},NF={};Object.keys(F).forEach(function(d){(by[syMonth(d)]=by[syMonth(d)]||{})[d]=F[d]});Object.keys(by).forEach(function(m){months[m]=1});Object.keys(R).forEach(function(k){if(k.indexOf('ct_food_')===0)months[k.slice(8)]=1});
 Object.keys(months).forEach(function(m){var key='ct_food_'+m,r=R[key],lo=by[m]||null,ro=null;if(r&&r.j!==undefined){SY.last[key]=r.j;try{ro=JSON.parse(r.j)}catch(e){}}var mg;if(ro&&again&&!SY.dirty[key])mg=ro;else{mg=Object.assign({},ro||{});if(lo)Object.keys(lo).forEach(function(d){mg[d]=(ro&&ro[d])?unionById(ro[d],lo[d]):lo[d]})}Object.assign(NF,mg);var mj=JSON.stringify(mg);if(!r||mj!==r.j){if(!(mj==='{}'&&!r)){SY.dirty[key]=mj;SY.ts[key]=Date.now()}}else SY.ts[key]=r.u||0});
 lset('ct_food',JSON.stringify(NF));try{localStorage.setItem('ct_ts',JSON.stringify(SY.ts))}catch(e){}
@@ -1489,6 +1489,38 @@ document.addEventListener('click',function(e){var c=e.target.closest&&e.target.c
 var sel=$('bm');box.innerHTML=ptDay(pt.d,pt.v,sel.options[sel.selectedIndex].textContent);return}
 var g=e.target.closest&&e.target.closest('#bcv_go');if(g){var d=g.getAttribute('data-d'),tb=[].filter.call(document.querySelectorAll('#tabs button'),function(b){return /飲食/.test(b.textContent)})[0];if(tb)tb.click();setTimeout(function(){$('fd').value=d;$('fd').dispatchEvent(new Event('change'));var t=$('fday');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}});
 try{renderBody()}catch(e){}
+
+/* ===== 經期紀錄：由前次與此次算出週期 ===== */
+SNK.push('ct_cyc');BKK.push('ct_cyc');
+function cyAll(){var a=lsg('ct_cyc',[]);return Array.isArray(a)?a.slice().sort(function(x,y){return x.s<y.s?-1:1}):[]}
+function cyD(s){return Date.parse(s+'T00:00:00')}
+function cyFmt(s){return s.slice(5).replace('-','/')}
+function cyCalc(){var A=cyAll(),R={n:A.length};if(!A.length)return R;R.last=A[A.length-1];
+var gaps=[];for(var i=1;i<A.length;i++){var g=Math.round((cyD(A[i].s)-cyD(A[i-1].s))/864e5);if(g>=15&&g<=60)gaps.push(g)}
+if(gaps.length){var u=gaps.slice(-3);R.cycle=Math.round(u.reduce(function(a,b){return a+b},0)/u.length);R.ng=u.length;R.lastGap=gaps[gaps.length-1];R.prev=A[A.length-2]}
+var L=A.filter(function(x){return x.e&&x.e>=x.s}).slice(-3).map(function(x){return Math.round((cyD(x.e)-cyD(x.s))/864e5)+1});if(L.length)R.plen=Math.round(L.reduce(function(a,b){return a+b},0)/L.length);return R}
+function cyApply(){var R=cyCalc();if(!R.last)return R;var ch=false;function set(id,v){if(v==null)return;v=String(v);if($(id).value!==v){$(id).value=v;ch=true}}
+set('ls',R.last.s);if(R.cycle)set('cl',Math.max(21,Math.min(45,R.cycle)));if(R.plen)set('pl',Math.max(2,Math.min(8,R.plen)));
+if(ch){['ls','cl','pl'].forEach(function(id){$(id).dispatchEvent(new Event('input',{bubbles:true}));$(id).dispatchEvent(new Event('change',{bubbles:true}))});try{saveProfile()}catch(e){}}return R}
+function cyToday(){var t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function cyOn(){var A=cyAll(),L=A[A.length-1];return L&&!L.e?L:null}
+function cyRender(){var R=cyCalc(),A=cyAll(),sm=$('cy_sum'),ls=$('cy_list');if(!sm)return;var on=cyOn(),td=cyToday();
+var t=[];if(R.cycle)t.push('<b>週期 '+R.cycle+' 天</b>（'+(R.ng>1?'取最近 '+R.ng+' 次間隔平均':'前次 '+cyFmt(R.prev.s)+' → 此次 '+cyFmt(R.last.s))+'）');else if(R.last)t.push('再記錄下一次月經開始，就能算出週期天數');if(R.plen)t.push('<b>經期 '+R.plen+' 天</b>');
+sm.innerHTML=t.length?t.join('，'):'月經來的第一天，按下面的紅色按鈕；結束時再回來按一次。';
+$('cy_a').style.display=on?'none':'block';$('cy_b').style.display=on?'block':'none';
+if(on){var n=Math.round((cyD(td)-cyD(on.s))/864e5)+1;$('cy_on').textContent='🌸 月經進行中・第 '+n+' 天（'+cyFmt(on.s)+' 開始）'+(n>14?'　已超過 14 天，是不是忘了記結束？':'');if(!$('cy_e').value)$('cy_e').value=td}else if(!$('cy_s').value)$('cy_s').value=td;
+ls.innerHTML=A.slice().reverse().slice(0,8).map(function(x){var d=x.e?(Math.round((cyD(x.e)-cyD(x.s))/864e5)+1)+' 天':'進行中';return '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-top:1px dashed var(--bd)"><span>'+cyFmt(x.s)+' ～ '+(x.e?cyFmt(x.e):'　')+'　<span class=fine style=margin:0>'+d+'</span></span><button type=button class=rs data-cyx="'+x.s+'" style="margin:0;padding:2px 8px">×</button></div>'}).join('')}
+function cyBad(m){$('cy_sum').innerHTML='<span style="color:var(--text-danger,#d4493a)">'+m+'</span>'}
+function cySave(s,e){var td=cyToday();if(!s){cyBad('請先選開始日');return false}if(s>td){cyBad('開始日不能晚於今天');return false}if(e&&e<s){cyBad('結束日不能早於開始日');return false}if(e&&Math.round((cyD(e)-cyD(s))/864e5)>14){cyBad('經期超過 15 天，請確認日期');return false}
+var A=cyAll();if(!A.length&&$('ls').value&&$('ls').value<s){var pl=+$('pl').value||5,x=new Date(cyD($('ls').value)+(pl-1)*864e5);A.push({s:$('ls').value,e:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})}
+var f=A.filter(function(x){return x.s===s})[0];if(f)f.e=e;else A.push({s:s,e:e});lss('ct_cyc',A);cyApply();return true}
+$('cy_add').onclick=function(){if(cySave($('cy_s').value||cyToday(),'')){$('cy_s').value='';cyRender()}};
+$('cy_end').onclick=function(){var on=cyOn();if(!on)return;var e=$('cy_e').value||cyToday();if(cySave(on.s,e)){$('cy_e').value='';cyRender()}};
+$('cy_past').onclick=function(){var p=$('cy_pf');p.style.display=p.style.display==='none'?'block':'none'};
+$('cy_padd').onclick=function(){if(cySave($('cy_ps').value,$('cy_pe').value)){$('cy_ps').value='';$('cy_pe').value='';$('cy_pf').style.display='none';cyRender()}};
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-cyx]');if(!b)return;var s=b.getAttribute('data-cyx');lss('ct_cyc',cyAll().filter(function(x){return x.s!==s}));cyApply();cyRender()});
+var _sry=syRefresh;syRefresh=function(){_sry.apply(this,arguments);try{cyRender()}catch(e){}};
+cyRender();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
