@@ -57,7 +57,7 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:0}
 .fine{font-size:12px;color:var(--mu);margin-top:8px}
 .cyc{display:none}#cyc details>.row{margin-top:10px}#cyc .row{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}#cyc input{min-width:0;max-width:100%;padding:11px 8px}#cyc input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;text-align:left}#cyc .opt{white-space:nowrap}.strip{display:flex;gap:2px;align-items:flex-end;height:44px;margin:14px 0 4px}.strip div{flex:1;background:#4a90d9;opacity:.5;border-radius:2px}.strip div.td{opacity:1;outline:2px solid var(--tx)}.tag{display:inline-block;background:var(--acs);color:var(--ac);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:600;margin-left:6px}.ml{margin-top:14px}.ml h4{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.it{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--bd)}.it span:last-child{color:var(--mu);white-space:nowrap;margin-left:8px;font-size:12px}.em{font-size:20px;margin-right:8px;font-weight:400;vertical-align:middle}.sr{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:var(--acs);color:var(--ac);font-size:11px;white-space:nowrap}.sec{display:none}body[data-tab=food] #t2,body[data-tab=body] #t3{display:block}body[data-tab=food] #t1,body[data-tab=body] #t1,body[data-tab=food] #out,body[data-tab=body] #out{display:none!important}nav.seg{margin-bottom:14px}.x{background:none;border:0;color:var(--mu);font-size:18px;cursor:pointer;padding:0 4px}.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin:10px 14px 0 0}.chk input{width:auto}.rs{font-size:12px;color:var(--ac);background:var(--acs);border:0;border-radius:8px;padding:2px 8px;margin-left:6px;cursor:pointer}.nt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.nt td{padding:6px 4px;border-bottom:1px dashed var(--bd)}.nt td:nth-child(2){text-align:right;font-weight:600}.nt td:last-child{color:var(--mu);width:40px}.lv{display:inline-block;padding:2px 12px;border-radius:8px;font-weight:600;font-size:13px;color:#fff}#out{display:none}
 #ij_bn{display:none!important}
-#ae_box,#ph_sec{display:none!important}
+#ae_box,#ph_sec,#ea_box,.ee [data-eeai]{display:none!important}
 #fam_gate{position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center;padding:24px}
 #fam_gate[hidden]{display:none}
 #fam_gate .box{max-width:380px;width:100%;text-align:center}
@@ -183,7 +183,7 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:0}
 <div id=cb_out class=fine style='margin-top:8px'></div><div style='font-weight:600;margin-top:16px'>我的食物</div><div id=cf_list></div>
 </details></div><div class=card id=fday></div><div class=card id=bm_card><details id=bm_det open><summary style='font-weight:600;cursor:pointer'>🚽 排便紀錄 <span id=bm_d class=opt></span></summary><div class=seg id=bm_seg style='margin-top:8px'><button data-b=n type=button>未排便</button><button data-b=s type=button>少量</button><button data-b=m type=button>正常</button><button data-b=l type=button>大量</button></div><div id=bm_info class=fine style='margin-top:10px'></div></details></div><div class=card id=ex_card><details id=ex_det><summary style='font-weight:600;cursor:pointer'>🏃 運動消耗 <span id=ex_d class=opt></span></summary>
 <p class=fine style='margin:4px 0 8px'>選運動和時間，依你的體重估算消耗的熱量，並加進這天可以吃的熱量。</p>
-<select id=ex_t></select>
+<div id=ea_box style='margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--acs)'><div style=font-weight:600>🤖 輸入你做的事，讓 Claude 估算消耗</div><p class=fine style='margin:4px 0 8px'>清單裡找不到時，直接描述，例如「陪小孩玩躲貓貓 40 分鐘」、「洗車」、「值班推病人、翻身」。Claude 會判定強度（MET），再依你的體重算熱量。</p><div class=row2><input id=ea_q placeholder='你做了什麼？（可寫上時間）' maxlength=60><button class=go id=ea_go type=button style=margin:0>估算</button></div><div id=ea_out style='margin-top:8px'></div><div id=ea_my style='margin-top:6px'></div></div><select id=ex_t></select>
 <div class=row2 style='margin-top:8px'><input id=ex_m type=number inputmode=numeric placeholder='時間（分鐘）' min=1><button class=go id=ex_add type=button style='margin:0'>＋ 加入運動</button></div>
 <div class=seg id=ex_q style='margin-top:8px'><button data-q=15 type=button>15 分</button><button data-q=30 type=button>30 分</button><button data-q=45 type=button>45 分</button><button data-q=60 type=button>60 分</button></div>
 <div id=ex_pv class=fine style='margin-top:8px;min-height:18px'></div>
@@ -541,7 +541,7 @@ function syMerge(k,rv,lv,rts,lts){var by={ct_inj:'id',ct_pens:'id',ct_body:'d',c
 function unionById(ra,la){var out=ra.slice(),ids={};ra.forEach(function(e){ids[e.id]=1});la.forEach(function(e){if(!ids[e.id])out.push(e)});return out}
 async function syInit(){try{var db=FAM.db,id=FAM.uid;if(!db||!id){setSyn('local','請先用 Google 登入');return}
 var again=SY.ready;setSyn('sync');var snap=await db.collection('data/users/'+id).get(),R={};snap.docs.forEach(function(d){R[d.id]=d.data()});SY.base='data/users/'+id+'/';
-['ct_profile','ct_target','ct_cf','ct_body','ct_inj','ct_pens','ct_bm','ct_ex','ct_wt','ct_dc','ct_sl','ct_fav','ct_theme','ct_drugs','ct_mc','ct_uis','ct_cyc'].forEach(function(k){var r=R[k],l0=lraw(k);if(r&&r.j!==undefined){SY.last[k]=r.j;if(l0===null||(again&&!SY.dirty[k])){lset(k,r.j);SY.ts[k]=r.u||0}else if(l0!==r.j){var mj=JSON.stringify(syMerge(k,JSON.parse(r.j),JSON.parse(l0),r.u||0,SY.ts[k]||0));lset(k,mj);if(mj!==r.j){SY.dirty[k]=mj;SY.ts[k]=Date.now()}else SY.ts[k]=r.u||0}else SY.ts[k]=r.u||0}else if(l0!==null){SY.dirty[k]=l0;SY.ts[k]=SY.ts[k]||Date.now()}});
+['ct_profile','ct_target','ct_cf','ct_body','ct_inj','ct_pens','ct_bm','ct_ex','ct_wt','ct_dc','ct_sl','ct_fav','ct_theme','ct_drugs','ct_mc','ct_uis','ct_cyc','ct_exc'].forEach(function(k){var r=R[k],l0=lraw(k);if(r&&r.j!==undefined){SY.last[k]=r.j;if(l0===null||(again&&!SY.dirty[k])){lset(k,r.j);SY.ts[k]=r.u||0}else if(l0!==r.j){var mj=JSON.stringify(syMerge(k,JSON.parse(r.j),JSON.parse(l0),r.u||0,SY.ts[k]||0));lset(k,mj);if(mj!==r.j){SY.dirty[k]=mj;SY.ts[k]=Date.now()}else SY.ts[k]=r.u||0}else SY.ts[k]=r.u||0}else if(l0!==null){SY.dirty[k]=l0;SY.ts[k]=SY.ts[k]||Date.now()}});
 var F=lsg('ct_food',{}),by={},months={},NF={};Object.keys(F).forEach(function(d){(by[syMonth(d)]=by[syMonth(d)]||{})[d]=F[d]});Object.keys(by).forEach(function(m){months[m]=1});Object.keys(R).forEach(function(k){if(k.indexOf('ct_food_')===0)months[k.slice(8)]=1});
 Object.keys(months).forEach(function(m){var key='ct_food_'+m,r=R[key],lo=by[m]||null,ro=null;if(r&&r.j!==undefined){SY.last[key]=r.j;try{ro=JSON.parse(r.j)}catch(e){}}var mg;if(ro&&again&&!SY.dirty[key])mg=ro;else{mg=Object.assign({},ro||{});if(lo)Object.keys(lo).forEach(function(d){mg[d]=(ro&&ro[d])?unionById(ro[d],lo[d]):lo[d]})}Object.assign(NF,mg);var mj=JSON.stringify(mg);if(!r||mj!==r.j){if(!(mj==='{}'&&!r)){SY.dirty[key]=mj;SY.ts[key]=Date.now()}}else SY.ts[key]=r.u||0});
 lset('ct_food',JSON.stringify(NF));try{localStorage.setItem('ct_ts',JSON.stringify(SY.ts))}catch(e){}
@@ -1521,6 +1521,74 @@ $('cy_padd').onclick=function(){if(cySave($('cy_ps').value,$('cy_pe').value)){$(
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-cyx]');if(!b)return;var s=b.getAttribute('data-cyx');lss('ct_cyc',cyAll().filter(function(x){return x.s!==s}));cyApply();cyRender()});
 var _sry=syRefresh;syRefresh=function(){_sry.apply(this,arguments);try{cyRender()}catch(e){}};
 cyRender();
+
+/* ===== 已記錄的飲食：編輯 ＋ 請 Claude 重新估算 ===== */
+var _rdE=renderDay;renderDay=function(){_rdE.apply(this,arguments);try{eeMark()}catch(e){}};
+function eeMark(){var box=$('fday');if(!box)return;box.querySelectorAll('button[data-i]').forEach(function(b){if(b.previousElementSibling&&b.previousElementSibling.getAttribute&&b.previousElementSibling.getAttribute('data-ei'))return;var e=document.createElement('button');e.className='x';e.type='button';e.title='編輯';e.setAttribute('data-ei',b.getAttribute('data-i'));e.textContent='✏️';b.parentNode.insertBefore(e,b)})}
+function eeFind(id,d){return(lsg('ct_food',{})[d]||[]).filter(function(x){return String(x.id)===String(id)})[0]}
+function eeNum(v){v=+v;return isFinite(v)&&v>=0?Math.round(v*10)/10:0}
+function eeOpen(btn){var d=$('fd').value||today(),id=btn.getAttribute('data-ei'),e=eeFind(id,d);if(!e)return;var row=btn.closest('.it'),old=row.nextElementSibling;
+if(old&&old.className==='ee'){old.remove();return}document.querySelectorAll('#fday .ee').forEach(function(x){x.remove()});
+var x=nutE(e),P=document.createElement('div');P.className='ee';P.style.cssText='margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--acs)';
+P.innerHTML="<div class=row><div><div class=opt>名稱</div><input class=ee_n maxlength=40></div><div><div class=opt>份量（"+(e.u||'')+"）</div><input class=ee_q type=number inputmode=decimal step=any></div></div>"+
+"<div class=row style='margin-top:8px'><div><div class=opt>餐別</div><select class=ee_m><option>早餐</option><option>午餐</option><option>晚餐</option><option>點心</option><option>宵夜</option></select></div><div><div class=opt>熱量 kcal</div><input class=ee_k type=number inputmode=decimal step=any></div></div>"+
+"<div class=row style='margin-top:8px'><div><div class=opt>蛋白質 g</div><input class=ee_p type=number inputmode=decimal step=any></div><div><div class=opt>碳水 g</div><input class=ee_c type=number inputmode=decimal step=any></div><div><div class=opt>脂肪 g</div><input class=ee_f type=number inputmode=decimal step=any></div></div>"+
+"<button type=button class=rs data-eeai=1 style='margin:10px 0 0;width:100%'>🤖 請 Claude 重新估算這項</button><div class='fine ee_msg' style='margin:6px 0 0'>改份量會自動依比例換算熱量；也可以直接改數字。</div>"+
+"<div class=row2 style='margin-top:8px'><button type=button class=go data-eesv=1>儲存修改</button><button type=button class=rs data-eecx=1 style=margin:0>取消</button></div>";
+row.parentNode.insertBefore(P,row.nextSibling);P.setAttribute('data-id',id);P.querySelector('.ee_n').value=e.n||'';P.querySelector('.ee_q').value=fmtq(e.q);P.querySelector('.ee_m').value=e.m||'午餐';
+P.querySelector('.ee_k').value=eeNum(x.k);P.querySelector('.ee_p').value=eeNum(x.p);P.querySelector('.ee_c').value=eeNum(x.c);P.querySelector('.ee_f').value=eeNum(x.f);
+P.__na=x.na||0;P.__sg=x.sg||0;P.__lq=+e.q||1;
+P.querySelector('.ee_q').oninput=function(){var nq=+this.value;if(!(nq>0))return;var r=nq/P.__lq;['k','p','c','f'].forEach(function(z){var i=P.querySelector('.ee_'+z);i.value=eeNum((+i.value||0)*r)});P.__na*=r;P.__sg*=r;P.__lq=nq}}
+function eeSave(P){var d=$('fd').value||today(),F=lsg('ct_food',{}),a=F[d]||[],id=P.getAttribute('data-id'),e=a.filter(function(x){return String(x.id)===id})[0];if(!e)return;
+var n=P.querySelector('.ee_n').value.trim(),q=+P.querySelector('.ee_q').value,m=P.querySelector('.ee_m').value,k=+P.querySelector('.ee_k').value,p=+P.querySelector('.ee_p').value||0,c=+P.querySelector('.ee_c').value||0,f=+P.querySelector('.ee_f').value||0,msg=P.querySelector('.ee_msg');
+function bad(t){msg.innerHTML='<span style="color:var(--text-danger,#d4493a)">'+t+'</span>'}
+if(!n){bad('名稱不能空白');return}if(!(q>0)){bad('份量要大於 0');return}if(!(k>=0)||P.querySelector('.ee_k').value===''){bad('請填熱量');return}
+var keep=false;if(e.s!=='P'&&FDM[e.n]&&n===e.n){var t=Object.assign({},e,{q:q}),y=nutE(t);keep=Math.abs(y.k-k)<1.5&&Math.abs(y.p-p)<0.6&&Math.abs(y.c-c)<0.6&&Math.abs(y.f-f)<0.6}
+e.m=m;e.q=q;if(!keep){e.n=n;e.s='P';e.k=k;e.p=p;e.c=c;e.f=f;e.na=Math.round(P.__na||0);e.sg=Math.round((P.__sg||0)*10)/10}
+F[d]=a;lss('ct_food',F);renderDay();try{rgRender()}catch(z){}}
+async function eeAI(P){var n=P.querySelector('.ee_n').value.trim(),q=+P.querySelector('.ee_q').value,id=P.getAttribute('data-id'),e=eeFind(id,$('fd').value||today()),msg=P.querySelector('.ee_msg'),btn=P.querySelector('[data-eeai]');
+if(!n||!(q>0)){msg.textContent='請先填名稱和份量';return}var sm=null;try{sm=window.claude&&await claude.use('sample')}catch(z){}
+if(!sm){msg.textContent='目前的檢視方式不支援 Claude 估算，請從 claude.ai 或 Claude App 內開啟。';return}
+btn.disabled=true;msg.textContent='Thinking… 正在估算（約 5–20 秒）';
+var pr="你是台灣的營養師助理。請估算下面這份食物「整份」的營養（在台灣常見販售或家庭做法下）。只回傳 JSON，不要其他文字：{\"kcal\":熱量,\"protein\":蛋白質克,\"carb\":碳水克,\"fat\":脂肪克,\"sugar\":糖克,\"sodium\":鈉毫克,\"confidence\":\"高|中|低\",\"notes\":\"簡短說明估算依據\"}。數字不加單位；不確定時給保守估計，不要編造精準數字。\n食物："+n+"，份量："+fmtq(q)+(e&&e.u?e.u:'份');
+try{var r=await sm(pr,{cache:false}),t=r.text||'',a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<=a)throw new Error('json');var j=JSON.parse(t.slice(a,b+1));
+P.querySelector('.ee_k').value=eeNum(j.kcal);P.querySelector('.ee_p').value=eeNum(j.protein);P.querySelector('.ee_c').value=eeNum(j.carb);P.querySelector('.ee_f').value=eeNum(j.fat);P.__na=eeNum(j.sodium);P.__sg=eeNum(j.sugar);P.__lq=q;
+msg.textContent='已填入 Claude 的估算'+(j.confidence?'（可信度：'+String(j.confidence).slice(0,2)+'）':'')+'。'+(j.notes?String(j.notes).slice(0,120)+'　':'')+'確認後按「儲存修改」。'}catch(z){msg.textContent=(z&&z.code&&typeof phErr==='function')?phErr(z):'估算結果讀取失敗，請換個說法再試一次。'}
+btn.disabled=false}
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#fday [data-ei],#fday [data-eeai],#fday [data-eesv],#fday [data-eecx]');if(!t)return;ev.stopPropagation();
+if(t.getAttribute('data-ei'))eeOpen(t);else{var P=t.closest('.ee');if(t.getAttribute('data-eeai'))eeAI(P);else if(t.getAttribute('data-eesv'))eeSave(P);else P.remove()}},true);
+try{renderDay()}catch(e){}
+
+/* ===== 「記錄到哪一天」與「我的常吃」位置互換 ===== */
+(function(){try{var a=$('fd2box'),f=$('fav_box');if(!a||!f||a.parentNode!==f.parentNode)return;var pa=a.parentNode,ma=document.createComment('x'),mf=document.createComment('x');pa.insertBefore(ma,a);pa.insertBefore(mf,f);pa.insertBefore(a,mf);pa.insertBefore(f,ma);pa.removeChild(ma);pa.removeChild(mf)}catch(e){}})();
+
+/* ===== 運動：輸入你做的事，由 Claude 判定 MET 估算消耗 ===== */
+SNK.push('ct_exc');BKK.push('ct_exc');FXB+=',#ea_add';
+var EA={cur:null,base:EXS.length};
+function eaSaved(){var a=lsg('ct_exc',[]);return Array.isArray(a)?a:[]}
+function eaApply(){EXS.length=EA.base;eaSaved().forEach(function(x){EXS.push([x.e||'✨',x.n,+x.met||3])});var v=$('ex_t').value;$('ex_t').innerHTML=EXS.map(function(x,i){return "<option value='"+i+"'>"+x[0]+" "+x[1]+"（"+x[2]+" MET）"+(i>=EA.base?"・我的":"")+"</option>"}).join("");if(v!==''&&+v<EXS.length)$('ex_t').value=v;
+$('ea_my').innerHTML=eaSaved().length?"<div class=fine style='margin:0 0 4px'>我存的運動（點 × 移除；已記錄的不受影響）</div>"+eaSaved().map(function(x,i){return "<span style='display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border-radius:14px;background:var(--bg,#fff);border:1px solid var(--bd)'>"+(x.e||'✨')+" "+esc(x.n)+" <span class=fine style=margin:0>"+x.met+" MET</span> <button type=button class=x data-eax='"+i+"'>×</button></span>"}).join(""):"";try{exPreview()}catch(e){}}
+function eaMsg(t,bad){$('ea_out').innerHTML='<div class=fine'+(bad?' style="color:var(--text-danger,#d4493a)"':'')+'>'+t+'</div>'}
+function eaKcal(){var c=EA.cur;if(!c)return 0;var m=+$('ea_m').value||0;return Math.max(0,(c.met-1)*exWeight()*m/60)}
+function eaShow(){var c=EA.cur,w=exWeight();$('ea_out').innerHTML="<div style='font-weight:600'>"+c.e+" "+esc(c.n)+" <span class=fine style=margin:0>約 "+c.met+" MET</span></div><div class=row2 style='margin-top:6px;align-items:center'><input id=ea_m type=number inputmode=numeric min=1 max=600 placeholder='時間（分鐘）'><span id=ea_k style=font-weight:600></span></div><div class=fine style='margin:6px 0 0'>"+(c.conf?'可信度：'+esc(c.conf)+'。':'')+esc(c.notes||'')+" 以 "+(+w.toFixed(1))+" kg 計算；時間可以自己改。</div><div class=row2 style='margin-top:8px'><button class=go id=ea_add type=button style=margin:0>＋ 加入這天運動</button><button class=rs id=ea_sv type=button style=margin:0>☆ 存成常用</button></div>";
+$('ea_m').value=c.min||'';$('ea_m').oninput=eaUp;eaUp()}
+function eaUp(){$('ea_k').textContent=(+$('ea_m').value>0)?'淨消耗約 '+Math.round(eaKcal())+' kcal':''}
+async function eaGo(){var q=$('ea_q').value.trim();if(!q){eaMsg('請先輸入你做了什麼。',1);return}var sm=null;try{sm=window.claude&&await claude.use('sample')}catch(z){}
+if(!sm){eaMsg('目前的檢視方式不支援 Claude 估算，請從 claude.ai 或 Claude App 內開啟。',1);return}
+$('ea_go').disabled=true;eaMsg('Thinking… 正在判定強度（約 5–15 秒）');
+var pr="你是運動生理與營養的助理。使用者描述自己做的一件事，請依「身體活動大全（Compendium of Physical Activities）」的 MET 值，判斷這件事的平均 MET（1 為安靜休息）。只回傳 JSON，不要其他文字：{\"name\":\"簡短名稱（繁體中文，台灣用語）\",\"emoji\":\"一個最貼切的 emoji\",\"met\":MET數字,\"minutes\":使用者有寫時間就填分鐘數否則填0,\"confidence\":\"高|中|低\",\"notes\":\"一句話說明判定依據與不確定之處\"}。找不到完全對應的活動時，用強度最接近的活動並保守估計，不要高估。\n使用者做的事："+q;
+try{var r=await sm(pr,{cache:false}),t=r.text||'',a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<=a)throw new Error('json');var j=JSON.parse(t.slice(a,b+1)),met=Math.round((+j.met)*10)/10;if(!(met>=1&&met<=18))throw new Error('met');
+var mn=Math.round(+j.minutes)||(+$('ex_m').value)||0;EA.cur={n:String(j.name||q).slice(0,30),e:String(j.emoji||'✨').slice(0,4),met:met,min:(mn>0&&mn<=600)?mn:0,conf:String(j.confidence||'').slice(0,2),notes:String(j.notes||'').slice(0,120)};eaShow()}
+catch(z){eaMsg(z&&z.code&&typeof phErr==='function'?phErr(z):'判定結果讀取失敗，請換個說法再試一次。',1)}$('ea_go').disabled=false}
+$('ea_go').onclick=eaGo;$('ea_q').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();eaGo()}};
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#ea_add,#ea_sv,[data-eax]');if(!t)return;
+if(t.id==='ea_add'){var c=EA.cur,m=+$('ea_m').value;if(!c||!(m>0)||m>600){eaMsg('請填 1–600 分鐘的時間',1);return}var d=$('fd').value||today(),w=exWeight(),F=exData(),k=eaKcal();(F[d]=Array.isArray(F[d])?F[d]:[]).push({id:Date.now()+'-'+Math.floor(Math.random()*1e4),n:c.n,e:c.e,met:c.met,m:m,w:w,k:k,g:c.met*w*m/60});lss('ct_ex',F);EA.cur=null;$('ea_q').value='';eaMsg('✅ 已加入 '+d.slice(5).replace('-','/')+'：'+esc(c.n)+' '+m+' 分鐘，約 '+Math.round(k)+' kcal');renderDay()}
+else if(t.id==='ea_sv'){var c2=EA.cur;if(!c2)return;var L=eaSaved();if(L.some(function(x){return x.n===c2.n}))L=L.map(function(x){return x.n===c2.n?{n:c2.n,e:c2.e,met:c2.met}:x});else L.push({n:c2.n,e:c2.e,met:c2.met});lss('ct_exc',L);eaApply();t.textContent='★ 已存，可在上方清單選用'}
+else{var i=+t.getAttribute('data-eax'),L2=eaSaved();L2.splice(i,1);lss('ct_exc',L2);eaApply()}});
+eaApply();
+
+/* ===== 睡眠與壓力：移到身體紀錄頁第一項 ===== */
+(function(){try{var c=$('sl_card'),t=$('t3'),f=$('bxw_b1');if(c&&t&&f)t.insertBefore(c,f)}catch(e){}})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
