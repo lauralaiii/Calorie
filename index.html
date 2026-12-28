@@ -1592,7 +1592,7 @@ $('cd_mg').onclick=function(){var d=$('pm_det');if(!d)return;if(d.open&&$('cd_mg
 var RS_MS=['早餐','午餐','晚餐','點心','宵夜'],RS_M=(function(){var h=new Date().getHours();return h<10?'早餐':h<14?'午餐':h<17?'點心':h<21?'晚餐':'宵夜'})();
 (function(){
 var w=$('fd').parentNode,card=w.parentNode,lab=w.previousElementSibling;if(!w||!card)return;
-var bar=document.createElement('div');bar.id='rs_bar';bar.style.cssText='position:sticky;top:0;z-index:20;margin:-4px -4px 12px;padding:10px 12px;border-radius:14px;background:var(--acs);box-shadow:0 2px 10px rgba(0,0,0,.08)';
+var bar=document.createElement('div');bar.id='rs_bar';bar.style.cssText='position:sticky;top:0;z-index:20;margin:-4px -4px 12px;padding:10px 12px;border-radius:14px;background:linear-gradient(var(--acs),var(--acs)),var(--card,#fff);background-color:var(--card,#fff);box-shadow:0 0 0 6px var(--card,#fff),0 4px 12px rgba(0,0,0,.10)';
 var st=document.createElement('style');st.textContent='#rs_bar .rs_m{display:flex;gap:6px;margin-top:8px}#rs_bar .rs_m button{flex:1;margin:0;padding:8px 0;font-size:14px}';document.head.appendChild(st);
 card.insertBefore(bar,lab&&lab.tagName==='LABEL'?lab:w);if(lab&&lab.tagName==='LABEL')lab.style.display='none';
 var t=document.createElement('button');t.type='button';t.className='rs';t.id='rs_today';t.style.cssText='margin:0;padding:8px 12px;white-space:nowrap;flex:none';t.textContent='今天';w.appendChild(t);
