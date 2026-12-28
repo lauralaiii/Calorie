@@ -108,7 +108,7 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:0}
 <div class=card id=med_card><details id=bx_med open><summary style='font-weight:600;cursor:pointer'>💊 用藥管理 <span class=opt>（選填）</span></summary>
 <label>是否使用減重藥品 <span class=opt>（選填）</span></label><select id=med><option value=none selected>未使用</option><option value=tz>猛健樂 Mounjaro（tirzepatide）</option><option value=sg>週纖達 Wegovy（semaglutide）</option><option value=dg>胰妥讚 Trulicity（dulaglutide）</option></select>
 <script>(function(){try{var a=JSON.parse(localStorage.getItem('ct_drugs')||'[]'),s=document.getElementById('med');a.forEach(function(d){if(!d.off){var o=document.createElement('option');o.value='cd_'+d.id;o.textContent=d.n+'（自訂）';s.appendChild(o)}})}catch(e){}})()</script>
-<div id=cd_wrap style='margin-top:6px'><button class=rs id=cd_tg type=button>＋ 新增／管理自訂藥品</button><div id=cd_box style='display:none;margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)'><p class=fine style='margin:0 0 8px'>可以新增上面選單沒有的藥品。新增後會出現在上方選單，也能用在下面的施打紀錄與藥物管理。</p><input id=cd_n placeholder='藥品名稱（例：善纖達 Saxenda）'><div class=row2 style='margin-top:8px'><input id=cd_u placeholder='單位（預設 mg）'><input id=cd_iv type=number step=any inputmode=decimal placeholder='間隔天數（注射預設 7、口服預設 1）'></div><select id=cd_r style='margin-top:8px'><option value=''>給藥方式：請選擇</option><option value=inj>給藥方式：注射</option><option value=oral>給藥方式：口服</option><option value=patch>給藥方式：貼片</option><option value=inh>給藥方式：吸入</option><option value=drop>給藥方式：滴入</option></select><div id=cd_oral style='display:none;margin-top:8px'><div class=row2><select id=cd_fq><option value=day>頻率：每天</option><option value=meal>頻率：每餐</option><option value=week>頻率：每週</option><option value=ndays>頻率：每隔幾天</option></select><input id=cd_fn type=number step=any inputmode=decimal placeholder='每天幾次（預設 1）'></div><select id=cd_tm style='margin-top:8px'><option value=''>服用時間：不限</option><option value=before>飯前</option><option value=after>飯後</option><option value=with>隨餐</option><option value=bed>睡前</option></select><p class=fine style='margin:6px 0 0'>口服藥用「顆、包、錠」這類單位計算：下面填每次常用的數量（半顆寫 0.5），開新的一盒時再填整盒有幾顆。</p></div><input id=cd_d placeholder='常用劑量，逗號分隔（例：0.6, 1.2）' style='margin-top:8px'><button class=go id=cd_sv type=button>儲存這個藥品</button><button class=rs id=cd_cx type=button style='display:none;width:100%;margin-top:8px'>取消編輯</button><div id=cd_msg class=fine style='min-height:18px'></div><div id=cd_list style='margin-top:6px'></div></div></div>
+<div id=cd_wrap style='margin-top:6px'><button class=rs id=cd_tg type=button>＋ 新增藥品</button> <button class=rs id=cd_mg type=button>🗂 管理藥品</button><div id=cd_box style='display:none;margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)'><p class=fine style='margin:0 0 8px'>可以新增上面選單沒有的藥品。新增後會出現在上方選單，也能用在下面的施打紀錄與藥物管理。</p><input id=cd_n placeholder='藥品名稱（例：善纖達 Saxenda）'><div class=row2 style='margin-top:8px'><input id=cd_u placeholder='單位（預設 mg）'><input id=cd_iv type=number step=any inputmode=decimal placeholder='間隔天數（注射預設 7、口服預設 1）'></div><select id=cd_r style='margin-top:8px'><option value=''>給藥方式：請選擇</option><option value=inj>給藥方式：注射</option><option value=oral>給藥方式：口服</option><option value=patch>給藥方式：貼片</option><option value=inh>給藥方式：吸入</option><option value=drop>給藥方式：滴入</option></select><div id=cd_oral style='display:none;margin-top:8px'><div class=row2><select id=cd_fq><option value=day>頻率：每天</option><option value=meal>頻率：每餐</option><option value=week>頻率：每週</option><option value=ndays>頻率：每隔幾天</option></select><input id=cd_fn type=number step=any inputmode=decimal placeholder='每天幾次（預設 1）'></div><select id=cd_tm style='margin-top:8px'><option value=''>服用時間：不限</option><option value=before>飯前</option><option value=after>飯後</option><option value=with>隨餐</option><option value=bed>睡前</option></select><p class=fine style='margin:6px 0 0'>上面「劑量」填這顆藥本身的劑量（例：7 mg，選填）；最下面填每次要吃幾顆（半顆寫 0.5），記錄時還是可以隨時改。開新的一盒時再填整盒有幾顆。</p></div><input id=cd_d placeholder='常用劑量，逗號分隔（例：0.6, 1.2）' style='margin-top:8px'><button class=go id=cd_sv type=button>儲存這個藥品</button><button class=rs id=cd_cx type=button style='display:none;width:100%;margin-top:8px'>取消編輯</button><div id=cd_msg class=fine style='min-height:18px'></div><div id=cd_list style='margin-top:6px'></div></div></div>
 <div id=inj style=display:none>
 <div style='font-weight:600;margin-top:16px'>💉 施打紀錄與血中濃度</div>
 <p class=fine id=ij_note style='margin-top:4px'>依仿單：每週 1 次，一天中任何時間都可注射，與進食無關；部位為腹部、大腿或上臂，並輪替注射點。</p>
@@ -174,13 +174,7 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:0}
 <label>分類</label><select id=cf_cat></select>
 <div class=row2><button class=go id=cf_save type=button>儲存到食物資料庫</button><button class=go id=cf_cancel type=button style='background:var(--mu);display:none'>取消編輯</button></div>
 <div id=cf_msg style='margin-top:8px'></div>
-<div style='font-weight:600;margin-top:16px'>📋 批次貼上匯入</div>
-<p class=fine style='margin:4px 0 8px'>從品牌官方網站或 App 的營養表複製（或自己打字），每行一項，用逗號或 Tab 分隔：<b>品名, 熱量, 糖(g), 杯量(ml)</b>，後面還可以接蛋白質、碳水、脂肪、鈉（都選填）。先預覽，確認沒錯再匯入。</p>
-<div class=row2><input id=cb_b placeholder='品牌（例：迷客夏）'><select id=cb_u><option value=u>每杯／每份</option><option value=ml>每 100 毫升</option></select></div>
-<select id=cb_cat style='margin-top:8px'></select>
-<textarea id=cb_t rows=6 placeholder='品名, 熱量, 糖, 杯量&#10;例如：某某拿鐵, 250, 24, 580' style='width:100%;margin-top:8px;padding:10px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px'></textarea>
-<div class=row2><button class=go id=cb_pv type=button>預覽</button><button class=go id=cb_ok type=button style='display:none'>確認匯入</button></div>
-<div id=cb_out class=fine style='margin-top:8px'></div><div style='font-weight:600;margin-top:16px'>我的食物</div><div id=cf_list></div>
+<details id=cf_my style='margin-top:16px'><summary style='font-weight:600;cursor:pointer'>我的食物（已建立的）<span id=cf_cnt2 class=opt></span></summary><div id=cf_list style='margin-top:8px'></div></details>
 </details></div><div class=card id=fday></div><div class=card id=bm_card><details id=bm_det open><summary style='font-weight:600;cursor:pointer'>🚽 排便紀錄 <span id=bm_d class=opt></span></summary><div class=seg id=bm_seg style='margin-top:8px'><button data-b=n type=button>未排便</button><button data-b=s type=button>少量</button><button data-b=m type=button>正常</button><button data-b=l type=button>大量</button></div><div id=bm_info class=fine style='margin-top:10px'></div></details></div><div class=card id=ex_card><details id=ex_det><summary style='font-weight:600;cursor:pointer'>🏃 運動消耗 <span id=ex_d class=opt></span></summary>
 <p class=fine style='margin:4px 0 8px'>選運動和時間，依你的體重估算消耗的熱量，並加進這天可以吃的熱量。</p>
 <div id=ea_box style='margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--acs)'><div style=font-weight:600>🤖 輸入你做的事，讓 Claude 估算消耗</div><p class=fine style='margin:4px 0 8px'>清單裡找不到時，直接描述，例如「陪小孩玩躲貓貓 40 分鐘」、「洗車」、「值班推病人、翻身」。Claude 會判定強度（MET），再依你的體重算熱量。</p><div class=row2><input id=ea_q placeholder='你做了什麼？（可寫上時間）' maxlength=60><button class=go id=ea_go type=button style=margin:0>估算</button></div><div id=ea_out style='margin-top:8px'></div><div id=ea_my style='margin-top:6px'></div></div><select id=ex_t></select>
@@ -746,23 +740,12 @@ $("cf_list").onclick=function(e){var ce=e.target.getAttribute("data-ce"),cd=e.ta
 if(cd!==null){A.splice(+cd,1);lss("ct_cf",A);loadCustom();fillCat();fillSel();rebuildList();renderCF();return}
 if(ce!==null){var f=normFood(A[+ce]);CF_EDIT=A[+ce].n;$("cf_n").value=f.n;$("cf_e").value=f.e==="🍽️"?"":f.e;$("cf_b").value=f.u==="g"?"g":f.u==="ml"?"ml":"u";$("cf_u").style.display=$("cf_b").value==="u"?"":"none";$("cf_un").value=f.u!=="g"&&f.u!=="ml"?f.u:"";$("cf_per").value=(f.u==="g"||f.u==="ml")?(+f.per||100):1;cfPl();$("cf_gw").value=f.gpu||"";[["cf_k","k"],["cf_p","p"],["cf_f","f"],["cf_cb","c"],["cf_sg","sug"],["cf_st","sat"],["cf_tr","tra"],["cf_na","na"],["cf_ka","kal"],["cf_fi","fib"]].forEach(function(m){$(m[0]).value=f[m[1]]?+(+f[m[1]]).toFixed(2):""});$("cf_cat").value=f.cat;$("cf_save").textContent="更新這個食物";$("cf_cancel").style.display="";$("cf_det").open=true;$("cf_n").scrollIntoView({behavior:"smooth",block:"center"})}};
 function syRefresh(){loadCustom();fillCat();fillSel();rebuildList();loadProfile();fillBody();renderDay();renderBody();renderInj();renderCF()}
-/* ---- 手搖飲通用熱量（臺大醫院衛教）與批次貼上匯入 ---- */
+/* ---- 手搖飲通用熱量（臺大醫院衛教） ---- */
 SRC.H="臺大醫院衛教（2014）";
 CATS.splice(CATS.length-1,0,"手搖飲");
 (function(){var T=[["綠茶／紅茶／烏龍茶",[0,100,140,210],[0,25,35,52.5]],["奶茶",[290,390,460,500]],["鮮奶茶",[185,285,325,395]],["多多綠茶",[135,235,275,345]],["珍珠奶茶",[440,523,580,650]]],L=["無糖","微糖","半糖","全糖"];
 T.forEach(function(t){t[1].forEach(function(k,i){var nm="手搖飲 "+t[0]+" "+L[i]+"（700ml・僅熱量）";if(FDM[nm])return;var sg=t[2]?t[2][i]:0;addFood({n:nm,cat:"手搖飲",u:"杯",per:1,gpu:700,k:k,p:0,c:sg,f:0,sug:sg,sat:0,tra:0,na:0,kal:0,s:"H",e:"🧋",step:1})})});
 [["愛玉",2],["仙草凍",26],["咖啡凍",40],["椰果",65],["冰淇淋",100],["布丁",112],["珍珠",220]].forEach(function(x){var nm="手搖飲加料 "+x[0]+"（僅熱量）";if(!FDM[nm])addFood({n:nm,cat:"手搖飲",u:"份",per:1,gpu:0,k:x[1],p:0,c:0,f:0,sug:0,sat:0,tra:0,na:0,kal:0,s:"H",e:"🧋",step:1})})})();
-var CB=[];
-function cbFillCat(){$("cb_cat").innerHTML=CATS.map(function(c){return "<option value='"+c+"'>"+c+"</option>"}).join("");$("cb_cat").value="手搖飲"}
-function cbField(x){if(/kcal|大卡|千卡|卡/i.test(x))return "k";if(/糖/.test(x))return "sug";if(/ml|毫升|cc/i.test(x))return "ml";if(/蛋白/.test(x))return "p";if(/碳|醣/.test(x))return "c";if(/脂/.test(x))return "f";if(/鈉|mg/i.test(x))return "na";return ""}
-function cbParse(){var b=$("cb_b").value.trim(),u=$("cb_u").value,cat=$("cb_cat").value||"手搖飲",rows=[],bad=[],ORD=["k","sug","ml","p","c","f","na"];
-$("cb_t").value.split(/\n/).forEach(function(ln){ln=ln.trim();if(!ln)return;var t=ln.split(/[\t,，;；｜|]+/).map(function(x){return x.trim()}).filter(function(x){return x!==""});if(t.length<2){bad.push(ln);return}
-var v={},pos=0;t.slice(1).forEach(function(x){var m=x.replace(/,/g,"").match(/-?\d+(\.\d+)?/);if(!m)return;var f=cbField(x);if(!f){while(pos<ORD.length&&v[ORD[pos]]!==undefined)pos++;f=ORD[pos++]}if(f&&v[f]===undefined)v[f]=+m[0]});
-if(v.k===undefined){bad.push(ln);return}var ml=v.ml||0;rows.push({n:(b?b+" ":"")+t[0]+((u==="u"&&ml)?"（"+ml+"ml）":""),u:u==="ml"?"ml":"杯",per:u==="ml"?100:1,gpu:u==="ml"?0:ml,k:v.k,sug:v.sug||0,p:v.p||0,c:v.c||0,f:v.f||0,na:v.na||0,kal:0,sat:0,tra:0,cat:cat,e:"🥤",s:"U"})});return{rows:rows,bad:bad}}
-$("cb_pv").onclick=function(){var r=cbParse();CB=r.rows;var h="";if(r.rows.length){h="<div style='font-weight:600'>預覽（共 "+r.rows.length+" 項）</div>"+r.rows.slice(0,40).map(function(x){return "<div class='it'><span>"+esc(x.n)+"</span><span>"+Math.round(x.k)+" kcal"+(x.sug?"・糖 "+x.sug+" g":"")+"</span></div>"}).join("")+(r.rows.length>40?"<p class='fine'>只顯示前 40 項。</p>":"")}
-if(r.bad.length)h+="<div class='note'>有 "+r.bad.length+" 行讀不出熱量，已略過：<br>"+r.bad.slice(0,5).map(esc).join("<br>")+"</div>";if(!r.rows.length)h+="<div class='note'>沒有可匯入的內容。每行請寫成：品名, 熱量, 糖, 杯量。</div>";$("cb_out").innerHTML=h;$("cb_ok").style.display=r.rows.length?"":"none"};
-$("cb_ok").onclick=function(){if(!CB.length)return;var A=cfList();CB.forEach(function(x){var i=A.findIndex(function(y){return y.n===x.n});if(i>=0)A[i]=x;else A.push(x)});lss("ct_cf",A);loadCustom();fillCat();fillSel();rebuildList();renderCF();$("cb_out").innerHTML="<div class='note' style='background:var(--acs);color:var(--ac)'>✅ 已匯入 "+CB.length+" 項到食物資料庫（分類：「"+esc($("cb_cat").value)+"」）。</div>";CB=[];$("cb_t").value="";$("cb_ok").style.display="none"};
-cbFillCat();
 
 loadCustom();fillCat();fillSel();rebuildList();renderCF();
 
@@ -809,16 +792,18 @@ function cdUse(k){return lsg('ct_inj',[]).filter(function(x){return x.dr===k}).l
 function fillMed(){var s=$('med'),cur=s.value;Array.prototype.slice.call(s.options).forEach(function(o){if(o.value.indexOf('cd_')===0)s.removeChild(o)});cdAll().forEach(function(d){if(d.off&&'cd_'+d.id!==cur)return;var o=document.createElement('option');o.value='cd_'+d.id;o.textContent=d.n+'（自訂）'+(d.off?'・已隱藏':'');s.appendChild(o)});cdSync();if(Array.prototype.some.call(s.options,function(o){return o.value===cur}))s.value=cur}
 function cdMsg(t){$('cd_msg').textContent=t}
 var CDW=new WeakMap();
+function cdUs(dv){var un=String((dv&&dv.unit)||'').trim(),or=!!dv&&!!dv.route&&dv.route!=='inj';if(!or)return{u:un||'mg',s:''};var sl=/\d/.test(un)||/^(mg|mcg|μg|ug|g|iu)$/i.test(un);if(!un||/^mg$/i.test(un))return{u:'顆',s:''};return sl?{u:'顆',s:un}:{u:un,s:''}}
+function cdUnitOf(k){return cdUs(cdGet(k)).u}
 function cdOral(k){var r=(cdGet(k)||{}).route;return !!r&&r!=='inj'}
 function cdTx(o,u,oral){var t=o;if(oral){t=t.replace(/打進身體/g,'實際服用').replace(/施打/g,'服用').replace(/藥筆/g,'藥盒').replace(/(\d+(?:\.\d+)?) ?針/g,'$1 次').replace(/每針/g,'每次').replace(/／針/g,'／次').replace(/一針/g,'一次').replace(/下一針/g,'下一次').replace(/這一針/g,'這一次').replace(/注射/g,'服用').replace(/💉/g,'💊').replace(/總含量 mg（例：20）/g,'一盒（瓶）共幾 '+u+'（例：30）').replace(/與血中濃度/g,'').replace(/打了針之後/g,'服用之後').replace(/沒有選的針/g,'沒有選的那次').replace(/總含量/g,'總數量').replace(/針/g,'次')}if(/\bmg\b/.test(t))t=t.replace(/\bmg\b/g,u);return t}
-function cdApplyUnit(){var k=$('med').value,dv=cdGet(k),u=(dv||{}).unit||'mg',oral=cdOral(k),box=$('inj');if(!box)return;var tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT,null),n,L=[];while(n=tw.nextNode())L.push(n);L.forEach(function(n){var o=CDW.get(n);if(o===undefined){o=n.nodeValue;CDW.set(n,o)}var nv=cdTx(o,u,oral);if(n.nodeValue!==nv)n.nodeValue=nv});Array.prototype.forEach.call(box.querySelectorAll('[placeholder]'),function(e){var p=e.getAttribute('data-ph0');if(p===null){p=e.getAttribute('placeholder');e.setAttribute('data-ph0',p)}e.setAttribute('placeholder',cdTx(p,u,oral))});if($('ij_s'))$('ij_s').style.display=oral?'none':'';if($('ij_m'))$('ij_m').style.gridColumn=oral?'1 / -1':'';if($('ij_note'))$('ij_note').style.display=dv?'none':''}
-function renderDrugs(){var A=cdAll();$('cd_list').innerHTML=A.length?A.map(function(d){return '<div class=it><span><b>'+favEsc(d.n)+'</b>'+(d.off?'（已隱藏）':'')+'<small class=sr>'+(d.route==='oral'?'口服':'注射')+'・單位 '+favEsc(d.unit||'mg')+'・'+(d.route==='oral'?cdFqText(d):'每 '+(d.iv||7)+' 天')+((d.doses&&d.doses.length)?'・劑量 '+d.doses.join('、'):'')+'</small></span><span style="white-space:nowrap"><button class=rs data-cde="'+d.id+'" style="margin:0 2px;padding:6px 10px">編輯</button><button class=x data-cdx="'+d.id+'" title=刪除>×</button></span></div>'}).join(''):'<p class=fine>還沒有自訂藥品。</p>'}
+function cdApplyUnit(){var k=$('med').value,dv=cdGet(k),us=cdUs(dv),u=dv?us.u:'mg',oral=cdOral(k),box=$('inj');if(!box)return;var tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT,null),n,L=[];while(n=tw.nextNode())L.push(n);L.forEach(function(n){var o=CDW.get(n);if(o===undefined){o=n.nodeValue;CDW.set(n,o)}var nv=cdTx(o,u,oral);if(oral&&us.s&&n.parentNode&&n.parentNode.tagName==='B'&&n.parentNode.closest&&n.parentNode.closest('#ij_list')&&/^[\d.]+ /.test(nv))nv+='（'+us.s+'）';if(n.nodeValue!==nv)n.nodeValue=nv});Array.prototype.forEach.call(box.querySelectorAll('[placeholder]'),function(e){var p=e.getAttribute('data-ph0');if(p===null){p=e.getAttribute('placeholder');e.setAttribute('data-ph0',p)}e.setAttribute('placeholder',cdTx(p,u,oral))});if($('ij_s'))$('ij_s').style.display=oral?'none':'';if($('ij_m'))$('ij_m').style.gridColumn=oral?'1 / -1':'';if($('ij_note'))$('ij_note').style.display=dv?'none':''}
+function renderDrugs(){var A=cdAll();$('cd_list').innerHTML=A.length?A.map(function(d){return '<div class=it><span><b>'+favEsc(d.n)+'</b>'+(d.off?'（已隱藏）':'')+'<small class=sr>'+(d.route==='oral'?'口服':'注射')+(d.route&&d.route!=='inj'?(cdUs(d).s?'・每顆 '+favEsc(cdUs(d).s):''):'・單位 '+favEsc(d.unit||'mg'))+'・'+(d.route==='oral'?cdFqText(d):'每 '+(d.iv||7)+' 天')+((d.doses&&d.doses.length)?(d.route&&d.route!=='inj'?'・每次 '+d.doses.join('、')+' '+cdUs(d).u:'・劑量 '+d.doses.join('、')):'')+'</small></span><span style="white-space:nowrap"><button class=rs data-cde="'+d.id+'" style="margin:0 2px;padding:6px 10px">編輯</button><button class=x data-cdx="'+d.id+'" title=刪除>×</button></span></div>'}).join(''):'<p class=fine>還沒有自訂藥品。</p>'}
 var CDEDIT=null;
 function cdForm(d){CDEDIT=d?d.id:null;$('cd_n').value=d?d.n:'';$('cd_u').value=d&&d.unit&&d.unit!=='mg'?d.unit:'';$('cd_iv').value=d&&d.iv&&d.iv!==((d.route&&d.route!=='inj')?1:7)?d.iv:'';$('cd_r').value=d?(d.route||'inj'):'';$('cd_d').value=d?(d.doses||[]).join(', '):'';$('cd_sv').textContent=d?'更新這個藥品':'儲存這個藥品';$('cd_cx').style.display=d?'block':'none'}
 $('cd_tg').onclick=function(){var b=$('cd_box');b.style.display=b.style.display==='none'?'block':'none';renderDrugs()};
 $('cd_cx').onclick=function(){cdForm(null);cdMsg('')};
 $('cd_sv').onclick=function(){var n=$('cd_n').value.trim();if(!n){cdMsg('請先填藥品名稱');return}if(!$('cd_r').value){cdMsg('請先選擇給藥方式（注射、口服、貼片、吸入或滴入）');return}if(n.length>40){cdMsg('名稱太長了');return}var A=cdAll(),dup=A.some(function(d){return d.n===n&&d.id!==CDEDIT});if(dup){cdMsg('已經有同名的自訂藥品');return}
-var doses=($('cd_d').value||'').split(/[,，、\s]+/).map(Number).filter(function(v){return v>0&&isFinite(v)}),u=($('cd_u').value||'').trim().slice(0,8)||'mg',rt=$('cd_r').value||'inj',iv=+$('cd_iv').value;if(!(iv>0))iv=rt!=='inj'?1:7;var fq=null;if(rt!=='inj'){var ft=$('cd_fq').value,fnn=+$('cd_fn').value;if(!(fnn>0))fnn=ft==='ndays'?2:1;fq={t:ft,n:ft==='meal'?1:fnn,tm:$('cd_tm').value||''};iv=ft==='ndays'?fnn:ft==='week'?Math.max(1,Math.round(7/fnn)):1}var d,isNew=!CDEDIT;
+var doses=($('cd_d').value||'').split(/[,，、\s]+/).map(Number).filter(function(v){return v>0&&isFinite(v)}),rt=$('cd_r').value||'inj',u=($('cd_u').value||'').trim().slice(0,12)||(rt!=='inj'?'顆':'mg'),iv=+$('cd_iv').value;if(!(iv>0))iv=rt!=='inj'?1:7;var fq=null;if(rt!=='inj'){var ft=$('cd_fq').value,fnn=+$('cd_fn').value;if(!(fnn>0))fnn=ft==='ndays'?2:1;fq={t:ft,n:ft==='meal'?1:fnn,tm:$('cd_tm').value||''};iv=ft==='ndays'?fnn:ft==='week'?Math.max(1,Math.round(7/fnn)):1}var d,isNew=!CDEDIT;
 if(CDEDIT){d=A.filter(function(x){return x.id===CDEDIT})[0];d.n=n;d.unit=u;d.iv=iv;d.doses=doses;d.route=rt;d.fq=fq}else{d={id:Date.now()+'-'+Math.floor(Math.random()*1e4),n:n,unit:u,iv:iv,doses:doses,route:rt,fq:fq};A.push(d)}
 lss('ct_drugs',A);fillMed();renderDrugs();var k='cd_'+d.id;if(isNew){$('med').value=k;$('med').dispatchEvent(new Event('change'))}else{$('med').setAttribute('data-med','');renderInj()}cdForm(null);cdMsg(isNew?'已新增「'+n+'」，並已在上方選好這個藥品。':'已更新「'+n+'」')};
 $('cd_list').onclick=function(ev){var t=ev.target,e=t.getAttribute('data-cde'),x=t.getAttribute('data-cdx'),A=cdAll();
@@ -1054,10 +1039,11 @@ function slNote(d){var x=slGet(d);if(!(+x.h>0)&&!(+x.s>0))return "<p class=fine>
 return "<p class=fine>睡眠與壓力："+t.join('、')+'，'+(e>0?'估計多滯留約 <b>+'+e.toFixed(1)+' kg</b>':'沒有額外增加')+'（睡不到 7 小時、壓力感 3 分以上時，皮質醇偏高，身體比較容易留鈉留水；這是經驗性的粗估，影響幅度因人而異）。</p>'}
 (function(){
 var host=$('bm_card'),card=document.createElement('div');card.className='card';card.id='sl_card';
-card.innerHTML="<details id=sl_det><summary style='font-weight:600;cursor:pointer'>😴 睡眠與壓力 <span id=sl_d class=opt></span></summary><p class=fine style='margin:4px 0 8px'>記錄這一天「昨晚睡了幾小時」和「今天的壓力感」，會算進「身體紀錄」頁的「今日水腫」（影響的是今天早上的狀態）。</p><label>昨晚睡眠時數</label><input id=sl_h type=number step=0.5 min=0 max=14 inputmode=decimal placeholder='例：6.5'><label>今天壓力感（1 很輕鬆 ～ 5 壓力很大）</label><div class=seg id=sl_s style='grid-template-columns:repeat(5,1fr)'><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div><button class=rs id=sl_clr type=button style=margin-top:10px>清除這天的記錄</button></details>";
+card.innerHTML="<details id=sl_det><summary style='font-weight:600;cursor:pointer'>😴 睡眠與壓力 <span id=sl_d class=opt></span></summary><p class=fine style='margin:4px 0 8px'>記錄這一天「昨晚睡了幾小時」和「今天的壓力感」，會算進「身體紀錄」頁的「今日水腫」（影響的是今天早上的狀態）。</p><label>記錄日期（補前一天的也可以）</label><input id=sl_dt type=date><label>昨晚睡眠時數</label><input id=sl_h type=number step=0.5 min=0 max=14 inputmode=decimal placeholder='例：6.5'><label>今天壓力感（1 很輕鬆 ～ 5 壓力很大）</label><div class=seg id=sl_s style='grid-template-columns:repeat(5,1fr)'><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div><button class=rs id=sl_clr type=button style=margin-top:10px>清除這天的記錄</button></details>";
 host.parentNode.insertBefore(card,host);
 var bc=$('bsv').closest('.card'),ed=document.createElement('div');ed.id='sl_ed';ed.style.cssText='margin-top:14px;padding-top:12px;border-top:1px dashed var(--bd)';bc.appendChild(ed);
-function dk(){return $('fd').value||today()}
+function dk(){return $('sl_dt').value||$('fd').value||today()}
+$('sl_dt').max=today();$('sl_dt').value=$('fd').value||today();$('sl_dt').onchange=function(){if(!this.value)this.value=$('fd').value||today();slRender()};$('fd').addEventListener('change',function(){$('sl_dt').value=$('fd').value||today();slRender()});
 function put(f){var D=slData(),d=dk(),x=Object.assign({},D[d]||{});f(x);if(!(+x.h>0)&&!(+x.s>0))delete D[d];else D[d]=x;lss('ct_sl',D);slRender();try{renderDay()}catch(e){}}
 $('sl_h').onchange=function(){var v=parseFloat(this.value);put(function(x){x.h=v>0?Math.min(14,v):0})};
 $('sl_s').onclick=function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=+b.getAttribute('data-v');put(function(x){x.s=(+x.s===v)?0:v})};
@@ -1065,8 +1051,8 @@ $('sl_clr').onclick=function(){put(function(x){x.h=0;x.s=0})};
 uiKeep('sl_det',false);
 $('sl_ed').onclick=function(e){if(e.target.getAttribute('data-ed')){document.querySelector('#tabs button[data-t=calc]').click();var b=document.querySelector('#pm button[data-m=ed]');if(b)b.click();$('plan').scrollIntoView({behavior:'smooth'})}};
 })();
-function slRender(){if(!$('sl_card'))return;var d=$('fd').value||today(),x=slGet(d);$('sl_h').value=+x.h>0?x.h:'';[].forEach.call($('sl_s').children,function(b){b.classList.toggle('on',+b.getAttribute('data-v')===+x.s)});
-var t=[];if(+x.h>0)t.push('睡 '+x.h+'h');if(+x.s>0)t.push('壓力 '+x.s);$('sl_d').textContent='（'+d.slice(5).replace('-','/')+(t.length?'：'+t.join('・'):'')+((window.__edlv&&($('fd').value||today())===today())?'・'+window.__edlv:'')+'）'}
+function slRender(){if(!$('sl_card'))return;var d=$('sl_dt').value||$('fd').value||today(),x=slGet(d);$('sl_h').value=+x.h>0?x.h:'';[].forEach.call($('sl_s').children,function(b){b.classList.toggle('on',+b.getAttribute('data-v')===+x.s)});
+var t=[];if(+x.h>0)t.push('睡 '+x.h+'h');if(+x.s>0)t.push('壓力 '+x.s);$('sl_d').textContent='（'+d.slice(5).replace('-','/')+(t.length?'：'+t.join('・'):'')+((window.__edlv&&d===today())?'・'+window.__edlv:'')+'）'}
 function edSum(d){var A=lsg('ct_food',{})[d]||[],S={na:0,ka:0,c:0,n:A.length};A.forEach(function(e){try{var x=nutE(e);S.na+=x.na||0;S.ka+=x.ka||0;S.c+=x.c||0}catch(z){}});return S}
 function edemaToday(d){var pd=ymd(Date.parse(d+'T12:00:00')-864e5),S=edSum(pd),w=+$('w').value||60,naEx=Math.max(0,S.na-2400),r=(S.na/23)/(Math.max(S.ka,100)/39),fr=cp(0.8+0.2*r,0.8,1.4),tg=lsg('ct_target',null),diet=S.n?(naEx/1000*0.28*fr+(tg?Math.max(0,S.c-tg.c*1.15):0)*1.5/1000):0,sx=slEff(d),tot=diet+sx,cy=null,pr=lsg('ct_profile',null);
 if(pr&&pr.sex==='f'&&pr.ls){var c=cp(+pr.cl||28,21,45),pp=cp(+pr.pl||5,2,8),st=new Date(pr.ls+'T00:00:00'),nw=new Date(d+'T00:00:00'),n=Math.round((nw-st)/864e5);if(n>=0){var f2=wf(n%c+1,c,pp);cy=[cp(w*0.008,0.3,1.2)*f2,cp(w*0.02,0.6,2)*f2]}}
@@ -1176,7 +1162,7 @@ if(f.t==='week'){var wd=(now.getDay()+6)%7,ws=new Date(now.getFullYear(),now.get
 var per=f.t==='meal'?Math.min(6,Math.max(1,parseInt($('mc').value)||3)):f.n,c2=recs.filter(function(x){return x.d===td}).length;return{todayCnt:c2,per:per,txt:txt,line:'💊 '+nm+'（'+txt+'）：今天 '+c2+'/'+per+' 次'+(c2>=per?' ✓':'')}}
 function oralInfo(k){var f=cdFq(k);if(!f||!(f.t==='day'||f.t==='meal'||f.t==='week'))return '';return oralStat(k).line.replace('💊 ','')+'。'}
 function cdFqUI(d){var oral=!!$('cd_r').value&&$('cd_r').value!=='inj';$('cd_oral').style.display=oral?'':'none';$('cd_iv').style.display=oral?'none':'';$('cd_u').parentNode.style.gridTemplateColumns=oral?'1fr':'';
-$('cd_u').placeholder=oral?'單位（顆、包、錠、ml…，預設 mg）':'單位（預設 mg）';$('cd_d').placeholder=oral?'每次數量，例：1, 2, 0.5':'常用劑量，逗號分隔（例：0.6, 1.2）';
+$('cd_u').placeholder=oral?'這顆藥的劑量（選填，例：7 mg、500 mg）':'單位（預設 mg）';$('cd_d').placeholder=oral?'每次吃幾顆，例：1, 2, 0.5':'常用劑量，逗號分隔（例：0.6, 1.2）';
 var t=$('cd_fq').value;$('cd_fn').style.display=t==='meal'?'none':'';$('cd_fn').placeholder=t==='week'?'每週幾次':t==='ndays'?'隔幾天':'每天幾次'}
 var _cfm=cdForm;cdForm=function(d){_cfm(d);var f=d?cdFq('cd_'+d.id):null;$('cd_fq').value=f?f.t:'day';$('cd_fn').value=f&&f.t!=='meal'&&!(f.t==='day'&&f.n===1)?f.n:'';$('cd_tm').value=f&&f.tm?f.tm:'';cdFqUI(d)};
 $('cd_r').addEventListener('change',function(){cdFqUI()});$('cd_fq').addEventListener('change',function(){cdFqUI()});cdFqUI();
@@ -1202,8 +1188,8 @@ function ivSync(){var el=$('ij_iv');if(!el)return;var med=$('med').value;if(!DOS
 var d=cdGet(med),def=(d&&d.iv>0)?d.iv:(oral?1:7),ph=oral?'下次間隔幾天（選填，預設 '+def+' 天）':'下次間隔幾天（選填，預設 '+def+' 天；例：5）';el.setAttribute('data-ph0',ph);el.setAttribute('placeholder',ph);
 if(el.getAttribute('data-for')!==med){var all=injAll().filter(function(x){return x.dr===med}),L=all[all.length-1];el.value=L&&L.iv>0?L.iv:'';el.setAttribute('data-for',med)}}
 function doseUI(){var m=$('ij_m'),c=$('ij_c'),med=$('med').value;if(!m||!c||!DOSES[med])return;var only=m.options.length===1&&m.value==='custom',oral=cdOral(med),ph=oral?'這次吃了多少 mg（例：1 或 0.5）':'這次劑量 mg（例：2.5）';
-m.style.display=only?'none':'';$('ij_s').style.gridColumn=only?'1 / -1':'';if(only){c.style.display='block';c.setAttribute('data-ph0',ph);c.setAttribute('placeholder',cdTx(ph,(cdGet(med)||{}).unit||'mg',oral))}else{c.setAttribute('data-ph0','自訂劑量（mg）');c.setAttribute('placeholder',cdTx('自訂劑量（mg）',(cdGet(med)||{}).unit||'mg',oral))}}
-var _riv=renderInj;renderInj=function(){var med=$('med').value;if(med.indexOf('cd_')===0&&DOSES[med]){var u=DOSES[med].slice();injAll().forEach(function(x){if(x.dr===med&&x.m>0&&u.indexOf(x.m)<0)u.push(x.m)});u.sort(function(a,b){return a-b});if(u.length!==DOSES[med].length){DOSES[med]=u;$('ij_m').removeAttribute('data-med')}}_riv.apply(this,arguments);ivSync();doseUI()};
+m.style.display=only?'none':'';$('ij_s').style.gridColumn=only?'1 / -1':'';if(only){c.style.display='block';c.setAttribute('data-ph0',ph);c.setAttribute('placeholder',cdTx(ph,cdUnitOf(med),oral))}else{c.setAttribute('data-ph0','自訂劑量（mg）');c.setAttribute('placeholder',cdTx('自訂劑量（mg）',cdUnitOf(med),oral))}}
+var _riv=renderInj;renderInj=function(){var med=$('med').value;if(med.indexOf('cd_')===0&&DOSES[med]){var u=DOSES[med].slice();if(cdOral(med)){u=((cdGet(med)||{}).doses||[]).slice()}else injAll().forEach(function(x){if(x.dr===med&&x.m>0&&u.indexOf(x.m)<0)u.push(x.m)});u.sort(function(a,b){return a-b});if(u.length!==DOSES[med].length){DOSES[med]=u;$('ij_m').removeAttribute('data-med')}}_riv.apply(this,arguments);ivSync();doseUI()};
 $('med').addEventListener('change',function(){setTimeout(function(){ivSync();doseUI()},0)});ivSync();doseUI();
 
 /* ---- 已施打／服用的紀錄：可編輯 ---- */
@@ -1465,10 +1451,12 @@ GLN={a:start,b:tw,k:key};WNEW=null}catch(x){}},true);
 document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('#bsv'))||!GLN)return;var g=GLN;GLN=null;try{localStorage.setItem('ct_goalhit',g.k)}catch(x){}setTimeout(function(){glShow(g.a,g.b)},150)});
 
 /* ===== 水腫預測 → 直接預測體重 ===== */
-function wBase(){var A=bodyAll().filter(function(x){return x.w>0}).sort(function(a,b){return a.d<b.d?-1:1}),now=Date.now(),r=A.filter(function(x){return now-Date.parse(x.d)<=7.5*864e5});
-if(r.length){var v=r.reduce(function(a,x){return a+x.w},0)/r.length;return{v:v,t:r.length>1?'近 7 日 '+r.length+' 筆平均':'近 7 日的紀錄'}}
-if(A.length)return{v:A[A.length-1].w,t:'最近一次紀錄（'+A[A.length-1].d.slice(5).replace('-','/')+'）'};
-var P=lsg('ct_profile',{})||{};if(+P.w>0)return{v:+P.w,t:'你填的體重'};return null}
+function wBase(){var A=bodyAll().filter(function(x){return x.w>0}).sort(function(a,b){return a.d<b.d?-1:1}),P=lsg('ct_profile',{})||{};
+if(A.length){var L=A[A.length-1],gap=Math.round((Date.parse(today()+'T00:00:00')-Date.parse(L.d+'T00:00:00'))/864e5),dl=L.d.slice(5).replace('-','/');
+if(gap<=3)return{v:L.w,t:(gap<=0?'今天':gap===1?'昨天':'最近一次（'+gap+' 天前）')+'（'+dl+'）的體重'};
+var r=A.filter(function(x){return Date.parse(L.d+'T00:00:00')-Date.parse(x.d+'T00:00:00')<=6*864e5});
+var v=r.reduce(function(s,x){return s+x.w},0)/r.length;return{v:v,t:'超過 3 天沒量體重，改用最近一週 '+r.length+' 筆紀錄的平均'}}
+if(+P.w>0)return{v:+P.w,t:'你填的體重'};return null}
 var _edh=edHead;edHead=function(title,sub,lv,tl,th,inc){var h=_edh.apply(this,arguments);try{var B=wBase();if(!B)return h;var lo=B.v+tl,hi=B.v+th,mk='<div class=fine>（'+inc+'）</div>';
 var w='<div style="margin:10px 0 2px;padding:10px 12px;border-radius:12px;background:var(--acs)"><div class=fine style="margin:0">預估體重</div><div style="font-size:26px;font-weight:700;margin-top:2px">'+lo.toFixed(1)+' ~ '+hi.toFixed(1)+' <span style="font-size:14px">kg</span></div><div class=fine style="margin-top:2px">以'+B.t+' '+B.v.toFixed(1)+' kg 為基準，再加上水腫造成的變化；不含真正的脂肪增減。</div></div>';
 h=h.replace(/<div style="font-size:20px;font-weight:700;margin:6px 0 0">/,'<div class=fine style="margin-top:8px">水腫變化</div><div style="font-size:20px;font-weight:700;margin:2px 0 0">');return h.replace(mk,mk+w)}catch(e){return h}};
@@ -1482,7 +1470,7 @@ var W=0;try{W=+(wtData()[d]||0)}catch(x){}var I=injAll().filter(function(x){retu
 var L=['<b>'+d.slice(5).replace('-','/')+'（週'+dn[dt.getDay()]+'）</b>　'+lb+' <b>'+(+v).toFixed(1)+'</b>'];
 L.push(F.length?'🍽 飲食 '+F.length+' 筆，約 '+Math.round(k)+' 大卡、蛋白質 '+Math.round(p)+' g':'🍽 這天沒有飲食紀錄');
 if(W)L.push('💧 喝水 '+W+' 杯');
-I.forEach(function(x){var dd=cdGet(x.dr),nm=dd?(dd.n||'藥物'):(({tz:'猛健樂',sg:'週纖達',dg:'胰妥讚'})[x.dr]||'藥物');L.push('💉 '+nm+' '+(+x.m)+' '+((dd&&dd.unit)||'mg')+(x.s?'・'+String(x.s).replace(/</g,'&lt;'):''))});
+I.forEach(function(x){var dd=cdGet(x.dr),nm=dd?(dd.n||'藥物'):(({tz:'猛健樂',sg:'週纖達',dg:'胰妥讚'})[x.dr]||'藥物');L.push((dd&&dd.route&&dd.route!=='inj'?'💊 ':'💉 ')+nm+' '+(+x.m)+' '+(dd?cdUs(dd).u:'mg')+(dd&&cdUs(dd).s?'（'+cdUs(dd).s+'）':'')+(x.s?'・'+String(x.s).replace(/</g,'&lt;'):''))});
 return '<div style="margin-top:6px">'+L.map(function(t){return '<div style="margin:3px 0">'+t+'</div>'}).join('')+'</div><button type=button class=rs id=bcv_go data-d="'+d+'" style="margin:8px 0 0">查看這天的日記 →</button>'}
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#bcv [data-i]');if(c){var el=$('bcv'),pt=(el.__pts||[])[+c.getAttribute('data-i')];if(!pt)return;var box=$('bcv_dt');if(!box){box=document.createElement('div');box.id='bcv_dt';box.style.cssText='margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--acs);font-size:14px';el.parentNode.insertBefore(box,el.nextSibling)}
 [].forEach.call(el.querySelectorAll('circle[data-i]'),function(x){if(x.getAttribute('r')==='5')x.setAttribute('r','3')});var vis=[].filter.call(el.querySelectorAll('circle[data-i]'),function(x){return x.getAttribute('data-i')===c.getAttribute('data-i')&&x.getAttribute('r')==='3'})[0];if(vis)vis.setAttribute('r','5');
@@ -1589,6 +1577,53 @@ eaApply();
 
 /* ===== 睡眠與壓力：移到身體紀錄頁第一項 ===== */
 (function(){try{var c=$('sl_card'),t=$('t3'),f=$('bxw_b1');if(c&&t&&f)t.insertBefore(c,f)}catch(e){}})();
+
+/* ===== 藥品管理：平常收折，編輯或新增藥物時才展開 ===== */
+(function(){try{var box=$('inj'),ch=Array.prototype.slice.call(box.children),i=-1;ch.forEach(function(c,j){if(i<0&&c.tagName==='DIV'&&(c.textContent||'').trim().indexOf('💊 藥品管理')===0&&c.children.length===0)i=j});if(i<0||$('pm_det'))return;
+var d=document.createElement('details');d.id='pm_det';d.style.cssText='margin-top:18px';var sm=document.createElement('summary');sm.style.cssText='font-weight:600;cursor:pointer';sm.textContent='💊 藥品管理（庫存、開封、價格）';d.appendChild(sm);box.insertBefore(d,ch[i]);ch.slice(i).forEach(function(c){d.appendChild(c)});ch[i].style.marginTop='10px';
+var openIt=function(){d.open=true};
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#cd_tg,[data-moe],[data-cde],[data-ije],[data-pe]');if(!t)return;if(t.id==='cd_tg'){var b=$('cd_box');if(b&&b.style.display!=='none')return}openIt()},true)}catch(e){}})();
+
+/* ===== 新增藥品／管理藥品 分成兩個按鈕 ===== */
+(function(){var _t=$('cd_tg').onclick;$('cd_tg').onclick=function(){var b=$('cd_box'),opening=b.style.display==='none';if(!opening&&CDEDIT){cdForm(null);cdMsg('');return}if(opening){try{cdForm(null);cdMsg('')}catch(e){}}_t.apply(this,arguments);if(opening){try{b.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}};
+$('cd_mg').onclick=function(){var d=$('pm_det');if(!d)return;if(d.open&&$('cd_mg').getAttribute('data-on')){d.open=false;$('cd_mg').removeAttribute('data-on');return}d.open=true;$('cd_mg').setAttribute('data-on','1');try{d.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}}})();
+
+/* ===== 固定的「記錄設定列」：先選日期、再選餐別，所有加入方式共用 ===== */
+var RS_MS=['早餐','午餐','晚餐','點心','宵夜'],RS_M=(function(){var h=new Date().getHours();return h<10?'早餐':h<14?'午餐':h<17?'點心':h<21?'晚餐':'宵夜'})();
+(function(){
+var w=$('fd').parentNode,card=w.parentNode,lab=w.previousElementSibling;if(!w||!card)return;
+var bar=document.createElement('div');bar.id='rs_bar';bar.style.cssText='position:sticky;top:0;z-index:20;margin:-4px -4px 12px;padding:10px 12px;border-radius:14px;background:var(--acs);box-shadow:0 2px 10px rgba(0,0,0,.08)';
+var st=document.createElement('style');st.textContent='#rs_bar .rs_m{display:flex;gap:6px;margin-top:8px}#rs_bar .rs_m button{flex:1;margin:0;padding:8px 0;font-size:14px}';document.head.appendChild(st);
+card.insertBefore(bar,lab&&lab.tagName==='LABEL'?lab:w);if(lab&&lab.tagName==='LABEL')lab.style.display='none';
+var t=document.createElement('button');t.type='button';t.className='rs';t.id='rs_today';t.style.cssText='margin:0;padding:8px 12px;white-space:nowrap;flex:none';t.textContent='今天';w.appendChild(t);
+bar.appendChild(w);var ml=document.createElement('div');ml.style.cssText='font-size:12px;opacity:.75;margin-top:8px';ml.textContent='① 先選日期　② 再選餐別（下面所有「加入」都會記到這裡）';bar.appendChild(ml);
+var mm=document.createElement('div');mm.className='rs_m';mm.id='rs_m';RS_MS.forEach(function(m){var b=document.createElement('button');b.type='button';b.className='rs';b.setAttribute('data-rm',m);b.textContent=m;mm.appendChild(b)});bar.appendChild(mm);
+var fd2=$('fd2box');if(fd2)fd2.remove();
+function go(v){$('fd').value=v;$('fd').dispatchEvent(new Event('change',{bubbles:true}));try{renderDay()}catch(e){}rsSync()}
+t.onclick=function(){go(today())};
+mm.onclick=function(e){var b=e.target.closest('button[data-rm]');if(!b)return;RS_M=b.getAttribute('data-rm');rsSync()};
+['fd_p','fd_n'].forEach(function(id){$(id).addEventListener('click',function(){setTimeout(rsSync,0)})});$('fd').addEventListener('change',function(){setTimeout(rsSync,0)});
+})();
+function rsMark(on,b){b.style.background=on?'var(--ac)':'';b.style.color=on?'#fff':''}
+function rsSync(){var d=$('fd').value||today();[].forEach.call($('rs_m').children,function(b){rsMark(b.getAttribute('data-rm')===RS_M,b)});rsMark(d===today(),$('rs_today'));
+['fm','am_m','ph_m'].forEach(function(id){var e=$(id);if(e)e.value=RS_M});var pd=$('ph_d');if(pd)pd.value=d;
+var om=$('am_om');if(om&&/將記到/.test(om.textContent))om.textContent='將記到 '+fdLabel()+'的'+RS_M+'（要改請用最上方的日期與餐別）';
+var tg=$('rs_tag');if(tg)tg.textContent='將記到：'+fdLabel()+'・'+RS_M}
+/* 把各處的日期／餐別欄換成一行文字 */
+function rsHide(id,note){var e=$(id);if(!e)return;var r=e.closest('.row2')||e.parentNode;if(r.getAttribute('data-rsh'))return;r.setAttribute('data-rsh','1');r.style.display='none';var n=document.createElement('div');n.className='fine rs_tag2';n.style.margin='8px 0';n.textContent=note;r.parentNode.insertBefore(n,r)}
+var _phr=phReview;phReview=function(){_phr.apply(this,arguments);try{rsHide('ph_d','這批會記到最上方設定的日期與餐別。');rsSync()}catch(e){}};
+var _afe=aeFill;aeFill=function(){_afe.apply(this,arguments);try{rsSync()}catch(e){}};
+(function(){var f=$('fm');if(f){f.style.display='none';var n=document.createElement('div');n.id='rs_tag';n.className='fine';n.style.cssText='margin:6px 0;font-weight:600';f.parentNode.parentNode.insertBefore(n,f.parentNode.nextSibling)}
+var a=$('am_m');if(a){var c=a.parentNode;c.style.display='none'}rsSync()})();
+/* 加入成功時提示去向 */
+var _rsT=null;function rsToast(t){var e=$('rs_toast');if(!e){e=document.createElement('div');e.id='rs_toast';e.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:88vw;padding:10px 16px;border-radius:22px;background:rgba(40,40,50,.92);color:#fff;font-size:14px;z-index:9999;pointer-events:none;transition:opacity .25s;opacity:0';document.body.appendChild(e)}e.textContent=t;e.style.opacity='1';clearTimeout(_rsT);_rsT=setTimeout(function(){e.style.opacity='0'},2200)}
+function rsCnt(){var F=lsg('ct_food',{}),n=0;for(var k in F)if(Array.isArray(F[k]))n+=F[k].length;return n}
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#fa,#am_once,#ph_ok,#fav_list button,#fav_box button');if(!t)return;var c0=rsCnt();setTimeout(function(){var c1=rsCnt();if(c1>c0)rsToast('✅ 已加入 '+fdLabel()+' '+RS_M+(c1-c0>1?'（'+(c1-c0)+' 項）':''))},120)},true);
+rsSync();
+
+/* ===== 「我的食物」清單收折 ===== */
+var _rcf=renderCF;renderCF=function(){_rcf.apply(this,arguments);try{var n=cfList().length;$('cf_cnt2').textContent=n?'（'+n+' 項，點開查看／編輯）':'（還沒有）'}catch(e){}};
+try{renderCF()}catch(e){}
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
