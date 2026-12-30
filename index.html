@@ -1669,5 +1669,15 @@ auth.onAuthStateChanged(function(u){
 })();
 
 </script>
+<script>
+(function(){var V='b4c2930759';
+function chk(){if(location.protocol.indexOf('http')!==0)return;
+  fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/var FAMV='([0-9a-f]{10})'/);if(!m||m[1]===V)return;
+    var k='fam_upd_'+m[1];try{if(sessionStorage.getItem(k))return;}catch(e){}
+    var busy=window.SY&&(SY.busy||Object.keys(SY.dirty||{}).length);if(busy){setTimeout(chk,3000);return}
+    try{sessionStorage.setItem(k,1)}catch(e){}location.reload()}).catch(function(){})}
+setTimeout(chk,1500);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});
+})();var FAMV='b4c2930759';
+</script>
 </body>
 </html>
